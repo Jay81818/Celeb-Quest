@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CelebQuest – Guess the Celebrity of the Day!</title>
+<meta name="description" content="Test your celebrity knowledge with CelebQuest! Guess the daily celebrity, learn fun facts, and see if you can get all 500 right." />
+<link rel="canonical" href="/" id="canonical-link" />
+<meta name="keywords" content="CelebQuest, celebrity game, daily celebrity, guess the celebrity, fun facts, quiz game" />
+<meta name="robots" content="index, follow" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="CelebQuest – Guess the Celebrity of the Day!" />
+<meta property="og:description" content="Test your celebrity knowledge with CelebQuest! Guess the daily celebrity, learn fun facts, and see if you can get all 500 right." />
+<meta property="og:url" content="/" id="og-url" />
+<meta property="og:image" content="/logo.png" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CelebQuest – Guess the Celebrity of the Day!" />
+<meta name="twitter:description" content="Test your celebrity knowledge with CelebQuest! Guess the daily celebrity, learn fun facts, and see if you can get all 500 right." />
+<meta name="twitter:image" content="/logo.png" />
+
+<link rel="stylesheet" href="/style.css" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3752159835003966" crossorigin="anonymous"></script>
+
+<!-- Google Analytics 4 (replace G-H0D2HRGB5D with your Measurement ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H0D2HRGB5D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H0D2HRGB5D', { anonymize_ip: true });
+</script>
+
+
+<script>
+  // Best-effort canonical/og:url in the browser (note: many crawlers don't execute JS)
+  async function setCanonicalFromLocation(){
+    try{
+      const base = location.origin;
+      const canon = document.getElementById('canonical-link');
+      const ogu = document.getElementById('og-url');
+      if (canon) canon.setAttribute('href', base + '/');
+      if (ogu) ogu.setAttribute('content', base + '/');
+    }catch{}
+  }
+  setCanonicalFromLocation();
+</script>
+
+</head>
+<body>
+
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<div class="container">
+
+  <div class="header">
+    <div class="brand">
+      <img id="site-logo" src="/logo.png" alt="CelebQuest Logo" />
+      <div>
+        <h1>CelebQuest</h1>
+        <p>Guess the Celebrity of the Day</p>
+      </div>
+    </div>
+
+    <div class="topstats">
+      <div class="pill">⏳ <span>Resets:</span> <b id="reset-timer">—</b></div>
+      <div class="pill">🔥 <span>Streak:</span> <b id="streak">0</b></div>
+      <div class="pill">🎯 <span>Guesses:</span> <b><span id="guesses-left">10</span>/10</b></div>
+    </div>
+  </div>
+
+  <!-- Top banner (above the fold) -->
+  <div class="topBanner">
+    <ins id="ad-top-banner" class="adsbygoogle ad-eager" data-lazy="false"
+         style="display:block"
+         data-ad-client="ca-pub-3752159835003966"
+         data-ad-slot="1966949363"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <div class="hero">
+        <img id="celebrity-photo" src="" alt="Celebrity image" />
+        <div>
+          <h2>Today’s Challenge</h2>
+          <p class="fact" id="daily-fact">Loading today’s fact…</p>
+
+          <div class="progressWrap">
+            <div class="progressRow">
+              <span>Progress</span>
+              <span id="progress-text">10 guesses left</span>
+            </div>
+            <div class="progress"><div id="progress-bar"></div></div>
+          </div>
+
+          <div class="guessArea">
+            <div class="input">
+              <input type="text" id="guess-input" placeholder="Start typing a name…" autocomplete="off" />
+              <div id="autocomplete-list" class="autocomplete-items"></div>
+            </div>
+            <button id="submit-btn">Guess</button>
+          </div>
+
+          <div id="feedback" class="toast">Make a guess to begin.</div>
+
+          <div class="simWrap">
+            <div class="simTop"><span>Similarity</span><span id="similarity-text">—</span></div>
+            <div class="simBar"><div id="similarity-bar"></div></div>
+          </div>
+
+          <div class="shareRow">
+            <button id="share-btn" class="shareBtn" type="button" disabled>Share results</button>
+            <button id="copy-btn" class="copyBtn" type="button" style="display:none;">Copy</button>
+            <button id="share-image-btn" class="copyBtn" type="button" disabled>Share image</button>
+            <a id="download-image" style="display:none;"></a>
+          </div>
+
+          <div id="share-links" class="shareLinks" style="display:none;">
+            <a id="share-x" target="_blank" rel="noopener">Share to X</a>
+            <a id="share-fb" target="_blank" rel="noopener">Facebook</a>
+            <a id="share-li" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+
+        </div>
+      </div>
+      <!-- Post-game ad (shown after win/loss) -->
+      <div class="adBlock" id="ad-postgame" style="display:none;">
+        <div class="adLabel">Sponsored</div>
+        <ins id="ad-post-game" class="adsbygoogle ad-lazy" data-lazy="true"
+             style="display:block"
+             data-ad-client="ca-pub-3752159835003966"
+             data-ad-slot="3722884166"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <div class="below">
+      <div class="resultsCard">
+        <div class="sectionHead">
+          <h3>Guesses & clues</h3>
+          <span class="muted">Each guess gives you Spotle-style tiles.</span>
+        </div>
+        <div class="results" id="results"></div>
+      </div>
+
+      <div class="sideCol">
+        <div class="sideCard">
+          <div class="sectionHead">
+            <h3>🔥 Daily streak</h3>
+            <span class="muted">Keep it going</span>
+          </div>
+          <div id="streak-count" class="bigStat">0</div>
+        </div>
+
+        <div class="sideCard">
+          <div class="sectionHead">
+            <h3>🌎 Your stats</h3>
+            <span class="muted">Local (for now)</span>
+          </div>
+          <div id="global-stats" class="statList"></div>
+        </div>
+
+        <div class="sideCard">
+          <div class="sectionHead">
+            <h3>🏆 Achievements</h3>
+            <span class="muted">Earn badges</span>
+          </div>
+          <div id="achievements" class="statList"></div>
+        </div>
+
+        <div class="sideCard">
+          <button id="practice-btn" class="btnPrimary" type="button">🎮 Practice mode</button>
+          <p class="muted small">Unlimited random celebrities. Doesn’t affect today’s streak.</p>
+        </div>
+
+        <div class="sideCard" id="deep-dive" style="display:none;">
+          <div class="sectionHead">
+            <h3>📖 Deep dive</h3>
+            <span class="muted">Learn more</span>
+          </div>
+          <a id="wiki-link" class="link" target="_blank" rel="noopener">Open Wikipedia</a>
+        </div>
+
+        <div class="sideCard rightRailAd">
+          <div class="adLabel">Sponsored</div>
+          <ins id="ad-right-rail" class="adsbygoogle ad-lazy" data-lazy="true"
+               style="display:block"
+               data-ad-client="ca-pub-3752159835003966"
+               data-ad-slot="3946575013"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </div>
+
+
+</div>
+
+<script src="/script.js"></script>
+
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+      try {
+        const r = await fetch("/api/build", { cache: "no-store" });
+        const j = await r.json();
+        const v = encodeURIComponent(j.build || "cq");
+        await navigator.serviceWorker.register(`/sw.js?v=${v}`);
+      } catch {
+        // Fallback
+        navigator.serviceWorker.register("/sw.js?v=cq").catch(() => {});
+      }
+    });
+  }
+</script>
+
+
+  <!-- Mobile anchor ad -->
+  <div class="mobileAnchor" id="mobile-anchor">
+    <div class="cq-anchor-wrap"><div class="cq-anchor-inner"><ins id="ad-mobile-anchor" class="adsbygoogle ad-lazy" data-lazy="true"
+         style="display:block"
+         data-ad-client="ca-pub-3752159835003966"
+         data-ad-slot="1543772959"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins></div></div>
+  </div>
+
+</body>
+</html>

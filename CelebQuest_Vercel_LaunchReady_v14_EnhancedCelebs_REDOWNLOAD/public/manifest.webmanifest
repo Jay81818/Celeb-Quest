@@ -1,0 +1,15 @@
+{
+  "name": "CelebQuest",
+  "short_name": "CelebQuest",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070A12",
+  "theme_color": "#7C5CFF",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
